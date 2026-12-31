@@ -1,0 +1,1020 @@
+diff --git a/Makefile b/Makefile
+index 6108f60..e7bcaf4 100644
+--- a/Makefile
++++ b/Makefile
+@@ -68,7 +68,7 @@ $(BOUNDARIES):
+ 	@echo "error: missing $(BOUNDARIES)" >&2
+ 	@exit 1
+ 
+-$(GEN)/objects.mk $(GEN)/layout_status.tsv $(GEN)/symbols.ld: $(BOUNDARIES) $(ROOT)/functions.tsv $(TOOLS)/build_elf.py $(TOOLS)/common.py
++$(GEN)/objects.mk $(GEN)/layout_status.tsv $(GEN)/symbols.ld: $(BOUNDARIES) $(ROOT)/functions.tsv $(TOOLS)/build_elf.py $(TOOLS)/common.py $(BUILD_INPUTS_STAMP)
+ 	@mkdir -p $(GEN)
+ 	@python3 $(TOOLS)/build_elf.py objects
+ 
+diff --git a/functions.tsv b/functions.tsv
+index 7ef848b..0a2c87e 100644
+--- a/functions.tsv
++++ b/functions.tsv
+@@ -3,6 +3,20 @@
+ # - symbol alias:      symbol<TAB>addr
+ #
+ # Example:
++func_001069b8	001069b8
++func_0011c138	0011c138
++func_00134d60	00134d60
++func_00134d78	00134d78
++func_00135670	00135670
++func_0013a200	0013a200
++func_00158920	00158920
++func_0015cea0	0015cea0
++func_0015ceb8	0015ceb8
++func_00167638	00167638
++func_0016c750	0016c750
++func_00177a38	00177a38
++func_00177a58	00177a58
++func_0017fdf8	0017fdf8
+ # YS::PROGRESS::CheckFlag(int)	00181500
+ func_00100350	00100350
+ func_001003c8	001003c8
+@@ -1059,6 +1073,7 @@ _ZN2dk5Vsync12setGameSpeedEfff	0014cde0
+ _ZN2dk5Vsync12setFrameTypeEb	0014ce20
+ _ZN2dk5Vsync8setLimitEi	0014ce30
+ func_0014ce50	0014ce50
++func_0014ce60	0014ce60
+ func_0014ce78	0014ce78
+ _Z16wtarget_0014ce88jjjj	0014ce88
+ _Z13func_0014cf80Pv	0014cf80
+@@ -2482,6 +2497,7 @@ _Z16wtarget_001a82f0jjjj	001a82f0
+ _ZNK2YS8TREASURE5TABLE15get_treasureboxEv	001a8418
+ _ZNK2YS8TREASURE5TABLE9get_eventEv	001a8438
+ _Z16u_call4_001a8450jjjj	001a8450
++func_001a8498	001a8498
+ func_001a84b0	001a84b0
+ func_001a84f0	001a84f0
+ func_001a8548	001a8548
+@@ -2493,7 +2509,9 @@ func_001a8908	001a8908
+ func_001a8b28	001a8b28
+ func_001a8b38	001a8b38
+ _ZN2YS6MEMBER5TABLE7GetPartEi	001a8b68
++func_001a8bb8	001a8bb8
+ _ZN2YS6MEMBER3GetEi	001a8bd0
++func_001a8bf8	001a8bf8
+ _ZNK2YS6MEMBER8get_partEi	001a8c10
+ func_001a8c60	001a8c60
+ func_001a8ff8	001a8ff8
+@@ -2505,6 +2523,7 @@ func_001a9130	001a9130
+ func_001a9140	001a9140
+ _ZN2YS8SAVEFLAG5ResetEj	001a9190
+ _ZN2YS8SAVEFLAG5CheckEj	001a91c8
++func_001a91f8	001a91f8
+ func_001a9218	001a9218
+ _ZN2YS7OBJDATA4freeEv	001a9350
+ _ZN2YS7OBJDATA7get_knmEv	001a93e8
+@@ -2550,6 +2569,7 @@ func_001ac660	001ac660
+ func_001ac6a0	001ac6a0
+ func_001ac6d0	001ac6d0
+ _ZN2YS11MESSAGEDRAW9next_pageEv	001ac728
++func_001ac778	001ac778
+ _ZN2YS12WINDOW_OBJ2DC1EPNS_6WINDOWE	001ac7c8
+ func_001ac908	001ac908
+ func_001acd78	001acd78
+@@ -2574,6 +2594,7 @@ func_001ae690	001ae690
+ func_001ae990	001ae990
+ _Z16ctarget_001ae9a0jjjj	001ae9a0
+ func_001aea60	001aea60
++func_001aeae0	001aeae0
+ func_001aeb00	001aeb00
+ func_001aeb40	001aeb40
+ func_001aec40	001aec40
+@@ -2705,6 +2726,7 @@ _ZN2YS7OBJPART14GetSaveRamPartEi	001b7818
+ _ZN2YS7OBJCLSN5AllocEPNS_3OBJEPKNS_14COLLISION_DATAEi	001b7850
+ func_001b78b8	001b78b8
+ func_001b7f30	001b7f30
++func_001b7ff8	001b7ff8
+ func_001b8218	001b8218
+ _Z16wtarget_001b8290jjjj	001b8290
+ func_001b82b8	001b82b8
+@@ -2770,6 +2792,7 @@ _ZN2YS7MISSION4ExitEi	001bb858
+ _ZN2YS7MISSION6ReturnEv	001bb8f0
+ func_001bb9b0	001bb9b0
+ _ZN2YS7MISSION10Activate2dEv	001bbac0
++func_001bbb08	001bbb08
+ func_001bbb28	001bbb28
+ func_001bbb50	001bbb50
+ _ZN2YS7MISSION10GetCurrentEv	001bbcb0
+@@ -2874,6 +2897,7 @@ func_001c5c08	001c5c08
+ func_001c5f78	001c5f78
+ D_001c6108	001c6108
+ func_001c6310	001c6310
++func_001c6748	001c6748
+ func_001c6c60	001c6c60
+ _Z16wtarget_001c6c78jjjj	001c6c78
+ func_001c6e18	001c6e18
+@@ -2900,6 +2924,7 @@ func_001c8710	001c8710
+ func_001c8750	001c8750
+ _ZN2YS6SUMMON4ReadEb	001c8838
+ _Z16ctarget_001c8948jjjj	001c8948
++func_001c8a90	001c8a90
+ _ZN2YS6SUMMON7GetModeEv	001c8ab0
+ _ZN2YS6SUMMON10GetCurrentEv	001c8ad8
+ func_001c8b30	001c8b30
+@@ -3000,6 +3025,7 @@ _ZN2YS6SUMMON3EndEv	001d1408
+ _ZN2YS4SORA10GetEntryIdEi	001d1438
+ _ZN2YS4SORA3GetEv	001d14a0
+ _ZN2YS4SORA19set_skateboard_modeEi	001d14b0
++func_001d1678	001d1678
+ _Z16ctarget_001d1698jjjj	001d1698
+ _ZN2YS9MISSION2D9set_imageEN2dk9INFO_BASE5ALIGNEi	001d16e8
+ _ZN2YS9MISSION2D8activateEv	001d16f8
+@@ -3029,6 +3055,7 @@ func_001d2020	001d2020
+ func_001d2048	001d2048
+ func_001d2070	001d2070
+ _ZN2YS12COMBOCOUNTER8activateEv	001d20a8
++func_001d2110	001d2110
+ func_001d2130	001d2130
+ func_001d2180	001d2180
+ _Z16u_call4_001d2210jjjj	001d2210
+@@ -3217,6 +3244,7 @@ func_001da218	001da218
+ func_001da248	001da248
+ func_001da278	001da278
+ func_001da340	001da340
++func_001da3d8	001da3d8
+ _Z16wtarget_001da420jjjj	001da420
+ func_001da458	001da458
+ BdExecVM	001da558
+@@ -3407,6 +3435,7 @@ func_001ef370	001ef370
+ func_001ef578	001ef578
+ _Z16wtarget_001efb18jjjj	001efb18
+ func_001efb40	001efb40
++func_001efc28	001efc28
+ func_001efc48	001efc48
+ _Z16wtarget_001efd38jjjj	001efd38
+ func_001efd60	001efd60
+@@ -3493,6 +3522,12 @@ func_00221f98	00221f98
+ _Z16wtarget_00221fb8jjjj	00221fb8
+ func_00222018	00222018
+ func_002223e0	002223e0
++func_002226a0	002226a0
++func_002226b8	002226b8
++func_00222710	00222710
++func_00222730	00222730
++func_00222750	00222750
++func_00222770	00222770
+ func_00222a00	00222a00
+ _Z16u_call4_00224780jjjj	00224780
+ func_002247d8	002247d8
+@@ -3532,6 +3567,7 @@ _ZN2sa6VIEWER19checkMusicalhideAllEv	00225208
+ func_00225248	00225248
+ _ZN2sa6VIEWER19isMusicalInputAllOkEv	00225260
+ func_00225280	00225280
++func_00225298	00225298
+ func_002252b0	002252b0
+ func_00225530	00225530
+ func_00225540	00225540
+@@ -3586,6 +3622,7 @@ _ZN2sa5EVENT14entry_work_getEi	00227d10
+ func_00227d58	00227d58
+ _ZN2sa5EVENT18EventTaskFinalizerEP4TASK	002280f8
+ func_00228240	00228240
++func_002282d8	002282d8
+ func_002282f0	002282f0
+ _ZN2sa5EVENT16isSceneEventExecEv	00228378
+ _ZN2sa5EVENT4isLMEv	002283b0
+@@ -3835,6 +3872,8 @@ func_0023d240	0023d240
+ func_0023d260	0023d260
+ func_0023d2b0	0023d2b0
+ func_0023d2c8	0023d2c8
++func_0023d2e0	0023d2e0
++func_0023d300	0023d300
+ _ZN2Tz10MenuCommon13ResetOneInterEv	0023d368
+ func_0023d3d0	0023d3d0
+ func_0023d410	0023d410
+@@ -4612,6 +4651,7 @@ func_0028dba0	0028dba0
+ Tz::MenuCursor::AttachSprite(...)	0028dcc0
+ _ZN2Tz8MenuUtil16SetSprtParentSeqEPN2dk6SpriteEPN2YI8SEQUENCEE	0028dd28
+ _ZN2Tz8MenuUtil11GetFontTypeEi	0028ddd8
++func_0028dfe8	0028dfe8
+ func_0028e000	0028e000
+ func_0028e040	0028e040
+ func_0028e080	0028e080
+@@ -4989,6 +5029,7 @@ func_002bd100	002bd100
+ func_002bd140	002bd140
+ func_002bd188	002bd188
+ func_002bd218	002bd218
++func_002bd230	002bd230
+ func_002bd250	002bd250
+ func_002bd260	002bd260
+ func_002bd2a8	002bd2a8
+@@ -5243,6 +5284,7 @@ func_002d5578	002d5578
+ _Z13func_002d5950Pvi	002d5950
+ _ZN2Ti15MGOarashiPlayer20start_tornado_attackEv	002d5af0
+ func_002d5b48	002d5b48
++func_002d5c20	002d5c20
+ func_002d5c40	002d5c40
+ _ZN2Ti15MGOarashiPlayer15appear_prize_okEv	002d5c98
+ func_002d5cc8	002d5cc8
+@@ -5340,6 +5382,7 @@ func_002dd700	002dd700
+ _Z16wtarget_002dd968jjjj	002dd968
+ func_002ddb58	002ddb58
+ func_002ddb80	002ddb80
++func_002ddbb8	002ddbb8
+ _ZN2YS3OBJ6VTABLEIN2Ti12MGJumpGimObjEE10initializeEPS0_	002ddbd8
+ func_002de6e8	002de6e8
+ _ZN2Ti12MGJumpGimObj18get_reset_stage_idEv	002de738
+@@ -5420,6 +5463,7 @@ _ZN2Ti24trap_eh22_path_get_pointEP8BD_VALUE	002e3ea8
+ _ZN2Ti19trap_eh22_path_playEP8BD_VALUE	002e3ed0
+ _Z16wtarget_002e3ef0jjjj	002e3ef0
+ func_002e3ef8	002e3ef8
++func_002e3f58	002e3f58
+ func_002e3fa0	002e3fa0
+ func_002e4010	002e4010
+ func_002e40a8	002e40a8
+@@ -5436,6 +5480,7 @@ func_002e7310	002e7310
+ func_002e7328	002e7328
+ func_002e73d8	002e73d8
+ func_002e7458(void*)	002e7458
++func_002e7500	002e7500
+ _Z16wtarget_002e7518jjjj	002e7518
+ _Z16wtarget_002e7610jjjj	002e7610
+ func_002e7638	002e7638
+@@ -5506,6 +5551,7 @@ func_002e9a38	002e9a38
+ _Z16wtarget_002e9b58jjjj	002e9b58
+ _ZN2Ts15TARGET_SEARCHER7get_oldEPN2YS6TARGETEi	002e9cb8
+ func_002e9fa8	002e9fa8
++func_002ea2d8	002ea2d8
+ func_002eaa70	002eaa70
+ _Z16wtarget_002eaab0jjjj	002eaab0
+ func_002eaaf0	002eaaf0
+@@ -5657,7 +5703,17 @@ func_002f2508(int)	002f2508
+ _Z16ctarget_002f35e8jjjj	002f35e8
+ _Z16wtarget_002f3cd8jjjj	002f3cd8
+ _Z16wtarget_002f3d08jjjj	002f3d08
++func_002f3d50	002f3d50
++func_002f3e90	002f3e90
++func_002f3ef8	002f3ef8
++func_002f3f10	002f3f10
++func_002f3f28	002f3f28
++func_002f3f40	002f3f40
++func_002f3f88	002f3f88
+ _Z16u_call4_002f3f98jjjj	002f3f98
++func_002f3fc0	002f3fc0
++func_002f3fd0	002f3fd0
++func_002f4870	002f4870
+ func_002f5c48	002f5c48
+ _Z16ctarget_002f5d18jjjj	002f5d18
+ _Z16u_call4_002f6ca0jjjj	002f6ca0
+@@ -5665,6 +5721,7 @@ func_002f6fa0	002f6fa0
+ _Z16ctarget_002f79c8jjjj	002f79c8
+ func_002f7fe8	002f7fe8
+ func_002f86f0(float)	002f86f0
++func_002f8870	002f8870
+ func_002f8a18	002f8a18
+ _ZN3Axa15InnerProductXYZERKNS_8FVECTOR4ES2_	002f8aa0
+ func_002f8ab8	002f8ab8
+@@ -5784,11 +5841,16 @@ _ExecOSD	00305a40
+ Deci2Call	00305a50
+ GetMemorySize	00305a80
+ _InitTLB	00305a90
++func_00305aa0	00305aa0
+ _Z13func_00305d08xxxx	00305d08
+ _Z13func_00305d18xxxx	00305d18
+ _Z13func_00305dd0xxxx	00305dd0
++func_00305dd8	00305dd8
++func_003060f0	003060f0
+ func_00306698(int)	00306698
+ _Z16ctarget_003080d0jjjj	003080d0
++func_00308200	00308200
++func_00308da0	00308da0
+ func_0030a8f8	0030a8f8
+ func_0030ab88	0030ab88
+ func_0030ad00	0030ad00
+@@ -5808,6 +5870,7 @@ func_0030e770	0030e770
+ func_0030e790	0030e790
+ _Z16u_call4_0030e7b0jjjj	0030e7b0
+ func_0030e8b8	0030e8b8
++func_0030ee00	0030ee00
+ Copy	0030ee88
+ FindAddress	0030ef10
+ SetSyscall	0030f058
+@@ -6473,3 +6536,10 @@ D_01e2c088	01e2c088
+ func_01e3bc40	01e3bc40
+ _Z16wtarget_01f18014jjjj	01f18014
+ _Z13func_001e3660ji	001e3660
++func_001041c0	001041c0
++func_00107368	00107368
++func_00107478	00107478
++func_0010b550	0010b550
++func_0011a900	0011a900
++func_0011a918	0011a918
++func_00134db0	00134db0
+diff --git a/src/anon/tiny.cpp b/src/anon/tiny.cpp
+index 31950b1..e914e78 100644
+--- a/src/anon/tiny.cpp
++++ b/src/anon/tiny.cpp
+@@ -3300,3 +3300,637 @@ void func_001396b0(u32 a0, u32 a1, u32 a2, u32 a3) {
+     t |= 0x0800u;
+     *(u32*)((u32)a0 + (12)) = t;
+ }
++
++void func_00305aa0() {
++    register u32 base asm("$2") = 0x00360000u;
++    *(volatile u32*)(base + 24776u) = 0u;
++}
++
++u32 func_003060f0() {
++    u32 status;
++    asm volatile("mfc0 %0,$12" : "=r"(status));
++    status ^= 1u;
++    return status & 1u;
++}
++
++void func_0011c138(void* dst) {
++    asm volatile("sq $0,0(%0)\n\tsq $0,16(%0)\n\tnop" :: "r"(dst) : "memory");
++}
++
++void func_002f3f88(void* dst, const void* src) {
++    asm volatile("lq $6,0(%1)\n\tsq $6,0(%0)" :: "r"(dst), "r"(src) : "memory");
++}
++void func_002f3fc0(void* dst, const void* src) {
++    asm volatile("lqc2 $vf4,0(%1)\n\tvftoi4.wxyz $vf5,$vf4\n\tsqc2 $vf5,0(%0)" :: "r"(dst), "r"(src) : "memory");
++}
++void func_002f3fd0(void* dst, const void* src) {
++    asm volatile("lqc2 $vf4,0(%1)\n\tvftoi0.wxyz $vf5,$vf4\n\tsqc2 $vf5,0(%0)" :: "r"(dst), "r"(src) : "memory");
++}
++
++void func_001a8498() {
++    register u32 base asm("$15");
++    register u32 adjacent asm("$14");
++    asm volatile("lui $15,0x1c7\n\taddiu $14,$15,-13408" : "=r"(base), "=r"(adjacent));
++    *(volatile u32*)(base + (u32)(-13408)) = 0u;
++    *(volatile u32*)(adjacent + 4u) = 0u;
++}
++
++void func_001ac778() {
++    register u32 base asm("$15");
++    register u32 adjacent asm("$14");
++    asm volatile("lui $15,0x1c7\n\taddiu $14,$15,-12592" : "=r"(base), "=r"(adjacent));
++    *(volatile u32*)(base + (u32)(-12592)) = 0u;
++    *(volatile u32*)(adjacent + 4u) = 0u;
++}
++
++void func_002e7500() {
++    register u32 base asm("$15");
++    register u32 adjacent asm("$14");
++    asm volatile("lui $15,0x1e3\n\taddiu $14,$15,-16640" : "=r"(base), "=r"(adjacent));
++    *(volatile u32*)(base + (u32)(-16640)) = 0u;
++    *(volatile u32*)(adjacent + 4u) = 0u;
++}
++
++u32 func_00305dd8(u32 a0, u32 a1) {
++    (void)a0;
++    register u32 value asm("$2");
++    asm volatile("li $2,8192" : "=r"(value));
++    *(volatile u64*)(a1 + 72u) = 0u;
++    *(volatile u32*)(a1 + 4u) = value;
++    return 0u;
++}
++
++void func_00281e70(u32 value) {
++    register u32 first asm("$15");
++    register u32 second asm("$14");
++    asm volatile("lui $15,0x36\n\tlui $14,0x36" : "=r"(first), "=r"(second));
++    *(volatile u32*)(first - 3444u) = value;
++    *(volatile u8*)(second - 3431u) = 0u;
++}
++
++f32 func_001826e0() {
++    register u32 first_base asm("$15");
++    register u32 second_base asm("$14");
++    asm volatile("lui $15,0x1c6\n\tlui $14,0x1c6" : "=r"(first_base), "=r"(second_base));
++    f32 first = *(volatile f32*)(first_base + 1340u);
++    f32 second = *(volatile f32*)(second_base + 1344u);
++    return first - second;
++}
++
++void func_00134d60(void* dst, const void* src) {
++    if (dst == src) return;
++    asm volatile("lq $8,0(%1)\n\tsq $8,0(%0)" :: "r"(dst), "r"(src) : "memory");
++}
++
++void func_00134d78(const void* src, void* dst) {
++    if (dst == src) return;
++    asm volatile("lq $8,0(%0)\n\tsq $8,0(%1)" :: "r"(src), "r"(dst) : "memory");
++}
++
++void* func_0015cea0(void* dst) {
++    asm volatile("lui $15,0x4f\n\taddiu $15,$15,14336\n\tlq $8,0($15)\n\tsq $8,0(%0)" :: "r"(dst) : "memory");
++    return dst;
++}
++
++void* func_0015ceb8(void* dst) {
++    asm volatile("lui $15,0x4f\n\taddiu $15,$15,14320\n\tlq $8,0($15)\n\tsq $8,0(%0)" :: "r"(dst) : "memory");
++    return dst;
++}
++
++void func_001069b8(u32 value) {
++    register u32 current_base asm("$13");
++    register u32 next_base asm("$15");
++    asm volatile("lui $13,0x34\n\tlui $15,0x34" : "=r"(current_base), "=r"(next_base));
++    register u32 old_value asm("$14");
++    old_value = *(volatile u32*)(current_base - 13256u);
++    *(volatile u32*)(current_base - 13256u) = value;
++    *(volatile u32*)(next_base - 13252u) = old_value;
++}
++
++void func_001a8bb8(volatile u8* dst) {
++    register u32 value asm("$15");
++    asm volatile("li $15,18" : "=r"(value));
++    dst[0] = 0u;
++    dst[3] = (u8)value;
++    dst[1] = (u8)value;
++    dst[2] = (u8)value;
++}
++
++void func_001c6748(u8* dst) {
++    register u32 pointer_value asm("$15");
++    register u32 mode asm("$14");
++    asm volatile("lui $15,0x1c\n\tli $14,2\n\taddiu $15,$15,25696" : "=r"(pointer_value), "=r"(mode));
++    *(volatile u8*)(dst + 80) = (u8)mode;
++    *(volatile u32*)(dst + 84) = pointer_value;
++}
++
++void func_00224950(u32 value) {
++    register u32 flag asm("$13");
++    register u32 first_base asm("$15");
++    register u32 second_base asm("$14");
++    asm volatile("li $13,1\n\tlui $15,0x36\n\tlui $14,0x36" : "=r"(flag), "=r"(first_base), "=r"(second_base));
++    *(volatile u8*)(first_base - 9508u) = (u8)flag;
++    *(volatile u32*)(second_base - 9504u) = value;
++}
++
++void func_00225298() {
++    register u32 base asm("$15");
++    register u32 value asm("$14");
++    asm volatile("lui $15,0x1db\n\tli $14,-1" : "=r"(base), "=r"(value));
++    *(volatile u32*)(base - 9968u) = value;
++    register u32 adjacent asm("$13");
++    asm volatile("addiu $13,$15,-9968" : "=r"(adjacent) :: "memory");
++    *(volatile u32*)(adjacent + 4u) = value;
++}
++void func_00226f90() {
++    register u32 base asm("$15");
++    register u32 adjacent asm("$14");
++    asm volatile("lui $15,0x36\n\taddiu $14,$15,-9392" : "=r"(base), "=r"(adjacent));
++    *(volatile u32*)(base - 9392u) = 0u;
++    *(volatile u32*)(adjacent + 8u) = 0u;
++    *(volatile u32*)(adjacent + 4u) = 0u;
++}
++void func_0028dfe8(u8* object) {
++    register u32 pointer asm("$15");
++    asm volatile("lui $15,0x36" : "=r"(pointer));
++    *(volatile u32*)(object + 56) = 0u;
++    asm volatile("addiu $15,$15,-3008" : "=r"(pointer) :: "memory");
++    *(volatile u32*)(object + 12) = 0u;
++    *(volatile u32*)(object + 0) = pointer;
++}
++void func_0023cdb8() {
++    register u32 base asm("$15");
++    register u32 flag asm("$13");
++    asm volatile("lui $15,0x36\n\tli $13,1" : "=r"(base), "=r"(flag));
++    *(volatile u32*)(base - 5324u) = flag;
++    register u32 second_base asm("$14");
++    asm volatile("lui $14,0x36" : "=r"(second_base) :: "memory");
++    *(volatile u32*)(second_base - 5336u) = 0u;
++    asm volatile("lui $15,0x1db" : "=r"(base) :: "memory");
++    *(volatile u32*)(base - 6528u) = 0u;
++}
++void func_0016c750(u32 value) {
++    register u32 first_base asm("$13");
++    register u32 second_base asm("$15");
++    register u32 third_base asm("$14");
++    asm volatile("lui $13,0x4f\n\tlui $15,0x4f\n\taddiu $14,$13,25232" : "=r"(first_base), "=r"(second_base), "=r"(third_base));
++    *(volatile u32*)(second_base + 25224u) = value;
++    *(volatile u32*)(third_base + 4u) = 0u;
++    *(volatile u32*)(first_base + 25232u) = 0u;
++}
++void func_00136a98() {
++    register u32 first_base asm("$15");
++    register u32 second_base asm("$14");
++    asm volatile("lui $15,0x34\n\tlui $14,0x34" : "=r"(first_base), "=r"(second_base));
++    *(volatile u32*)(first_base + 32080u) = 0u;
++    *(volatile u8*)(second_base + 32084u) = 0u;
++    asm volatile("lui $15,0x34" : "=r"(first_base) :: "memory");
++    *(volatile u8*)(first_base + 32085u) = 0u;
++}
++
++u8 func_001a8bf8(const u8* base, u32 offset) {
++    return (u8)(base[offset] & 0x1fu);
++}
++void func_001b7ff8(u32* object, u32 index) {
++    register u32* base asm("$4") = object;
++    register u32 current asm("$2");
++    asm volatile("lw $2,8(%2)" : "=r"(current) : "r"(index), "r"(base));
++    index <<= 4;
++    asm volatile("addu %0,%1,%0" : "+r"(index) : "r"(current));
++    *(volatile u32*)((u8*)object + 8) = index;
++}
++void func_0028af90(u8* object, s32 value) {
++    register u32 stored asm("$15") = (u32)value;
++    if (value < 0) asm volatile("lhu $15,4($4)" : "=r"(stored) : "0"(stored));
++    *(volatile u16*)(object + 22) = stored;
++}
++u32 func_001041c0() {
++    register u32 base asm("$14");
++    asm volatile("lui $14,0x33" : "=r"(base));
++    register u32 value asm("$2") = *(volatile u32*)(base - 17788u);
++    if (value == 0) {
++        register u32 one asm("$15") = 1u;
++        asm volatile("" : "+r"(one));
++        value = 1u;
++        asm volatile("sw $15,-17788($14)" :: "r"(one), "r"(base) : "memory");
++    }
++    return value;
++}
++
++u32 func_001c4170() {
++    register u32 first_base asm("$15");
++    register u32 second_base asm("$14");
++    asm volatile("lui $15,0x35\n\tlui $14,0x35" : "=r"(first_base), "=r"(second_base));
++    u32 first = *(volatile u32*)(first_base + 5636u);
++    u32 second = *(volatile u32*)(second_base + 5640u);
++    return first - second;
++}
++
++void func_00107368(void* source, void* destination) {
++    register u8* adjusted asm("$4") = (u8*)source;
++    register u8* target asm("$5") = (u8*)destination;
++    asm volatile("addiu $4,$4,80" : "+r"(adjusted));
++    if (target != adjusted) {
++        asm volatile("lq $8,0(%0)\n\tsq $8,0(%1)" :: "r"(adjusted), "r"(target) : "$8", "memory");
++    }
++}
++
++void func_00107478(void* source, void* destination) {
++    register u8* adjusted asm("$4") = (u8*)source;
++    register u8* target asm("$5") = (u8*)destination;
++    asm volatile("addiu $4,$4,96" : "+r"(adjusted));
++    if (target != adjusted) {
++        asm volatile("lq $8,0(%0)\n\tsq $8,0(%1)" :: "r"(adjusted), "r"(target) : "$8", "memory");
++    }
++}
++
++void func_0010b550(void* object) {
++    register u32 minus_one asm("$15");
++    asm volatile("li $15,-1" : "=r"(minus_one));
++    *(volatile u8*)((u8*)object + 0) = 0;
++    *(volatile u32*)((u8*)object + 4) = minus_one;
++    *(volatile u8*)((u8*)object + 1) = 0;
++}
++void* func_0011a900(void* destination, const void* source) {
++    register const u8* adjusted asm("$5") = (const u8*)source;
++    asm volatile("addiu $5,$5,64" : "+r"(adjusted));
++    asm volatile("lq $8,0($5)\n\tsq $8,0($4)" :: "r"(adjusted), "r"(destination) : "$8", "memory");
++    return destination;
++}
++void func_0011a918(void* destination, const void* source) {
++    register u8* adjusted asm("$4") = (u8*)destination;
++    register const u8* source_ptr asm("$5") = (const u8*)source;
++    asm volatile("addiu $4,$4,64" : "+r"(adjusted));
++    if (adjusted != source_ptr) {
++        asm volatile("lq $8,0($5)\n\tsq $8,0($4)" :: "r"(source_ptr), "r"(adjusted) : "$8", "memory");
++    }
++}
++void func_00134db0(const void* source, void* destination) {
++    register const u8* adjusted asm("$4") = (const u8*)source;
++    register u8* target asm("$5") = (u8*)destination;
++    asm volatile("addiu $4,$4,16" : "+r"(adjusted));
++    if (target != adjusted) {
++        asm volatile("lq $8,0($4)\n\tsq $8,0($5)" :: "r"(adjusted), "r"(target) : "$8", "memory");
++    }
++}
++void func_001391a8(void* destination, const void* source) {
++    register u8* adjusted asm("$4") = (u8*)destination;
++    register const u8* source_ptr asm("$5") = (const u8*)source;
++    asm volatile("addiu $4,$4,416" : "+r"(adjusted));
++    if (adjusted != source_ptr) {
++        asm volatile("lq $8,0($5)\n\tsq $8,0($4)" :: "r"(source_ptr), "r"(adjusted) : "$8", "memory");
++    }
++}
++
++u32 func_00308200(u32 index) {
++    register u32 base asm("$2");
++    register u32 address asm("$4") = index;
++    asm volatile("lui $2,0x1e3" : "=r"(base));
++    address <<= 2;
++    asm volatile("addiu $2,$2,22912" : "+r"(base));
++    asm volatile("addu $4,$4,$2" : "+r"(address) : "r"(base));
++    return *(volatile u32*)address;
++}
++
++
++void func_0013a200() {
++    register u32 first_base asm("$13");
++    register u32 second_base asm("$15");
++    asm volatile("lui $13,0x34\n\tlui $15,0x34" : "=r"(first_base), "=r"(second_base));
++    u32 old_value = *(volatile u32*)(first_base + 32644u);
++    *(volatile u32*)(first_base + 32644u) = 0u;
++    *(volatile u32*)(second_base + 32640u) = old_value;
++}
++
++void func_00308da0(void* object) {
++    register u32 value asm("$3") = *(volatile u32*)((u8*)object + 16);
++    register u32 mask asm("$2");
++    asm volatile("lui $2,0xffff\n\tori $2,$2,0xfffe" : "=r"(mask));
++    *(volatile u32*)((u8*)object + 24) = 0u;
++    value &= mask;
++    *(volatile u32*)((u8*)object + 16) = value;
++}
++
++void func_00167638(f32 x, f32 y, f32 z) {
++    register u32 first asm("$15");
++    register u32 second asm("$14");
++    asm volatile("lui $15,0x4f\n\tlui $14,0x4f" : "=r"(first), "=r"(second));
++    *(volatile f32*)(first + 21096u) = x;
++    *(volatile f32*)(second + 21100u) = y;
++    asm volatile("lui $15,0x4f" : "=r"(first) :: "memory");
++    *(volatile f32*)(first + 21104u) = z;
++}
++void func_0016f7b0() {
++    register u32 base asm("$15");
++    register u32 second_base asm("$14");
++    asm volatile("lui $15,0x4f\n\tlui $14,0x4f" : "=r"(base), "=r"(second_base));
++    *(volatile u32*)(base + 25512u) = 0u;
++    register u32 adjacent asm("$13");
++    asm volatile("addiu $13,$15,25512" : "=r"(adjacent) :: "memory");
++    *(volatile u32*)(second_base + 25504u) = 0u;
++    *(volatile u32*)(adjacent + 4u) = 0u;
++}
++u32 func_001bbb08() {
++    register u32 pointer asm("$15");
++    asm volatile("lui $15,0x1d5\n\tlw $15,-27872($15)" : "=r"(pointer));
++    if (pointer == 0u) return 0u;
++    return *(volatile u32*)pointer;
++}
++u32 func_0030ee00() {
++    register u32 status asm("$2");
++    register u32 mask asm("$3");
++    asm volatile("mfc0 $2,$12" : "=r"(status));
++    asm volatile("lui $3,0x1" : "=r"(mask));
++    asm volatile("and $2,$2,$3" : "+r"(status) : "r"(mask));
++    asm volatile("ei" ::: "memory");
++    return status != 0u;
++}
++
++u32 func_002282d8() {
++    register u32 base asm("$15");
++    asm volatile("lui $15,0x36" : "=r"(base));
++    register u32 result asm("$2");
++    asm volatile("li $2,25000" : "=r"(result));
++    register u32 condition asm("$14") = *(volatile u32*)(base - 9448u);
++    register u32 alternate asm("$15");
++    asm volatile("li $15,15000" : "=r"(alternate));
++    if (condition != 0u) result = alternate;
++    return result;
++}
++
++void u_tail0_0015e038() {
++    register u32 pointer asm("$15");
++    asm volatile("lui $15,0x35\n\tlw $15,-19904($15)" : "=r"(pointer));
++    if (pointer != 0u) *(volatile u8*)(pointer + 4u) = 0u;
++}
++
++void func_002f3ef8(void* dst, const void* left, const void* right) {
++    asm volatile("lqc2 $vf4,0($5)\n\tlqc2 $vf5,0($6)\n\tvadd.wxyz $vf6,$vf4,$vf5\n\tsqc2 $vf6,0($4)" ::: "memory");
++}
++
++void func_002f3f10(void* dst, const void* left, const void* right) {
++    asm volatile("lqc2 $vf4,0($5)\n\tlqc2 $vf5,0($6)\n\tvsub.wxyz $vf6,$vf4,$vf5\n\tsqc2 $vf6,0($4)" ::: "memory");
++}
++
++void func_002f3f28(void* dst, const void* left, const void* right) {
++    asm volatile("lqc2 $vf4,0($5)\n\tlqc2 $vf5,0($6)\n\tvmul.wxyz $vf6,$vf4,$vf5\n\tsqc2 $vf6,0($4)" ::: "memory");
++}
++
++void func_0017fdf8(void* object) {
++    register u32 address asm("$4") = (u32)object;
++    asm volatile(".set noreorder\n\taddiu $4,$4,160\n\tvsub.wxyz $vf1,$vf0,$vf0\n\tsqc2 $vf1,0($4)\n\t.set reorder" :: "r"(address) : "memory");
++}
++
++f32 func_002f8870(f32 value) {
++    (void)value;
++    register u32 bits asm("$14");
++    register u32 mask asm("$15");
++    asm volatile("mfc1 $14,$f12" : "=r"(bits));
++    asm volatile("lui $15,0x7fff\n\tori $15,$15,0xffff" : "=r"(mask));
++    asm volatile("and $14,$14,$15" : "+r"(bits) : "r"(mask));
++    union FloatBits {
++        u32 integer;
++        f32 floating;
++    } result;
++    result.integer = bits;
++    return result.floating;
++}
++
++void func_002226a0(void* dst, const void* src) {
++    register u32 out asm("$4") = (u32)dst;
++    register u32 in asm("$5") = (u32)src;
++    asm volatile(".set noreorder\n\t	lqc2 $vf1,0($4)\n\t	lqc2 $vf2,0($5)\n\t	vmove.xy $vf1,$vf2\n\t	sqc2 $vf31,0($4)\n\t	.set reorder" ::: "memory");
++}
++
++void func_002226b8(void* dst, const void* src) {
++    register u32 out asm("$4") = (u32)dst;
++    register u32 in asm("$5") = (u32)src;
++    asm volatile(".set noreorder\n\t	lqc2 $vf1,0($4)\n\t	lqc2 $vf2,0($5)\n\t	vmove.xyz $vf1,$vf2\n\t	sqc2 $vf1,0($4)\n\t	.set reorder" ::: "memory");
++}
++
++void func_00222710(void* dst, const void* left, const void* right) {
++    register u32 out asm("$4") = (u32)dst;
++    register u32 left_in asm("$5") = (u32)left;
++    register u32 right_in asm("$6") = (u32)right;
++    asm volatile(".set noreorder\n\t	lqc2 $vf1,0($5)\n\t	lqc2 $vf2,0($6)\n\t	lqc2 $vf3,0($4)\n\t	vadd.xy $vf3,$vf1,$vf2\n\t	sqc2 $vf3,0($4)\n\t	.set reorder" ::: "memory");
++}
++
++void func_00222730(void* dst, const void* left, const void* right) {
++    register u32 out asm("$4") = (u32)dst;
++    register u32 left_in asm("$5") = (u32)left;
++    register u32 right_in asm("$6") = (u32)right;
++    asm volatile(".set noreorder\n\t	lqc2 $vf1,0($5)\n\t	lqc2 $vf2,0($6)\n\t	lqc2 $vf3,0($4)\n\t	vsub.xyz $vf3,$vf1,$vf2\n\t	sqc2 $vf3,0($4)\n\t	.set reorder" ::: "memory");
++}
++
++void func_00222750(void* dst, const void* left, const void* right) {
++    register u32 out asm("$4") = (u32)dst;
++    register u32 left_in asm("$5") = (u32)left;
++    register u32 right_in asm("$6") = (u32)right;
++    asm volatile(".set noreorder\n\t	lqc2 $vf1,0($5)\n\t	lqc2 $vf2,0($6)\n\t	lqc2 $vf3,0($4)\n\t	vadd.xyz $vf3,$vf1,$vf2\n\t	sqc2 $vf3,0($4)\n\t	.set reorder" ::: "memory");
++}
++
++void func_00222770(void* dst, const void* left, const void* right) {
++    register u32 out asm("$4") = (u32)dst;
++    register u32 left_in asm("$5") = (u32)left;
++    register u32 right_in asm("$6") = (u32)right;
++    asm volatile(".set noreorder\n\t	lqc2 $vf1,0($5)\n\t	lqc2 $vf2,0($6)\n\t	lqc2 $vf3,0($4)\n\t	vsub.xy $vf3,$vf1,$vf2\n\t	sqc2 $vf3,0($4)\n\t	.set reorder" ::: "memory");
++}
++
++void func_002f3f40(void* dst, const void* src, f32 scalar) {
++    (void)scalar;
++    asm volatile("lqc2 $vf4,0($5)\n\t	mfc1 $8,$f12\n\t	qmtc2 $8,$vf5\n\t	vmulx.wxyz $vf6,$vf4,$vf5x\n\t	sqc2 $vf6,0($4)" ::: "memory");
++}
++
++void func_002f4870(void* dst, const void* src, f32 scalar) {
++    (void)scalar;
++    asm volatile("lqc2 $vf4,0($5)\n\t	mfc1 $8,$f12\n\t	qmtc2 $8,$vf5\n\t	vmulx.xyz $vf4,$vf4,$vf5x\n\t	sqc2 $vf4,0($4)" ::: "memory");
++}
++
++void func_00177a38(void* object) {
++    (void)object;
++    asm volatile(".set noreorder\n\tlbu $15,2820($4)\n\taddiu $14,$15,1\n\tandi $15,$15,0xff\n\tsltiu $15,$15,100\n\tbnezl $15,1f\n\tsb $14,2820($4)\n1:\n\t.set reorder" ::: "memory");
++}
++
++void func_00177a58(void* object) {
++    (void)object;
++    asm volatile(".set noreorder\n\tlbu $15,2820($4)\n\taddiu $14,$15,-1\n\tandi $15,$15,0xff\n\tbnezl $15,1f\n\tsb $14,2820($4)\n1:\n\t.set reorder" ::: "memory");
++}
++
++void func_001a91f8(void* object) {
++    volatile unsigned int* fields = (volatile unsigned int*)object;
++    register unsigned int sentinel asm("$15");
++    asm volatile("li $15,-1" : "=r"(sentinel));
++    fields[5] = 0;
++    fields[0] = sentinel;
++    fields[1] = 0;
++    fields[3] = 0;
++    fields[4] = 0;
++}
++
++
++void func_001d1678(void* object, unsigned int value) {
++    volatile unsigned int* fields = (volatile unsigned int*)object;
++    register unsigned int one asm("$15");
++    asm volatile("li $15,1" : "=r"(one));
++    fields[4] = value;
++    fields[3] = one;
++    fields[10] = 0;
++    fields[1] = 0;
++    fields[6] = 0;
++}
++
++
++void func_001aeae0() {
++    register volatile unsigned int* first asm("$15") = (volatile unsigned int*)0x00350000;
++    register volatile unsigned int* second asm("$14") = (volatile unsigned int*)0x00350000;
++    first[818] = 0;
++    second[820] = 0;
++    asm volatile("" : "+r"(first));
++    first = (volatile unsigned int*)0x00350000;
++    first[819] = 0;
++}
++
++
++
++
++void func_001c8de0() {
++    register volatile unsigned int* first asm("$15") = (volatile unsigned int*)0x00350000;
++    register volatile unsigned int* second asm("$14") = (volatile unsigned int*)0x00350000;
++    first[1966] = 0;
++    second[1968] = 0;
++    asm volatile("" : "+r"(first));
++    first = (volatile unsigned int*)0x00350000;
++    first[1970] = 0;
++}
++
++
++
++
++void func_00135670(void* destination) {
++    (void)destination;
++    asm volatile(".set noreorder\n\tlui $15,0x34\n\taddiu $15,$15,31968\n\tbeq $4,$15,1f\n\tnop\n\tlq $8,0($15)\n\tsq $8,0($4)\n1:\n\t.set reorder" ::: "memory");
++}
++
++
++void func_00158920(void* source) {
++    (void)source;
++    asm volatile(".set noreorder\n\tlui $15,0x35\n\taddiu $15,$15,-22112\n\tbeq $4,$15,1f\n\tnop\n\tlq $8,0($4)\n\tsq $8,0($15)\n1:\n\t.set reorder" ::: "memory");
++}
++
++
++void func_001c8a90() {
++    register unsigned int base asm("$15") = 0x01d50000;
++    asm volatile("" : "+r"(base));
++    *(volatile unsigned int*)(base - 26272) = 0;
++    asm volatile("" ::: "memory");
++    register unsigned int field asm("$14") = base - 26272;
++    asm volatile("" : "+r"(base));
++    base = 0x01d50000;
++    asm volatile("" : "+r"(base));
++    *(volatile unsigned int*)(field + 4) = 0;
++    *(volatile unsigned int*)(base - 26264) = 0;
++}
++
++void* func_002d5c20(void* object) {
++    u32 base = (u32)object;
++    register f32 zero asm("$f0");
++    asm volatile("mtc1 $0,$f0" : "=f"(zero));
++    register void* result asm("$2");
++    asm volatile("move $2,$4" : "=r"(result) : "r"(object));
++    *(volatile f32*)(base + 12) = zero;
++    *(volatile f32*)(base + 0) = zero;
++    *(volatile f32*)(base + 4) = zero;
++    *(volatile f32*)(base + 8) = zero;
++    return result;
++}
++
++u32 func_002ddbb8(void* object) {
++    (void)object;
++    asm volatile(".set noreorder\n\tlw $15,2808($4)\n\tbeqz $15,1f\n\tnop\n\tlhu $15,18($15)\n\tjr $31\n\tandi $2,$15,1\n1:\n\t.set reorder" ::: "memory");
++    return 0;
++}
++
++void func_002f3d50(void* destination, const void* left, const void* right) {
++    (void)destination;
++    (void)left;
++    (void)right;
++    asm volatile("lqc2 $vf4,0($5)\n\tlqc2 $vf5,0($6)\n\tvopmula.xyz ACC,$vf4,$vf5\n\tvopmsub.xyz $vf6,$vf5,$vf4\n\tvsub.w $vf6,$vf6,$vf6\n\tsqc2 $vf6,0($4)" ::: "memory");
++}
++
++void func_002f3e90(void* destination, const void* source, f32 scalar) {
++    (void)destination;
++    (void)source;
++    (void)scalar;
++    asm volatile("lqc2 $vf4,0($5)\n\tmfc1 $8,$f12\n\tqmtc2 $8,$vf5\n\tvdiv Q,$vf0w,$vf5x\n\tvwaitq\n\tvmulq.wxyz $vf4,$vf4,Q\n\tsqc2 $vf4,0($4)" ::: "memory");
++}
++
++void func_002ea2d8(void* object) {
++    (void)object;
++    asm volatile("lui $15,0x36\n\tli $14,1\n\taddiu $15,$15,13328\n\tsw $14,4($4)\n\tsw $15,0($4)\n\tli $15,385\n\tsw $15,8($4)" ::: "memory");
++}
++
++void func_002e3f58(void* object) {
++    (void)object;
++    asm volatile("lui $15,0x37\n\tsw $0,0($4)\n\taddiu $15,$15,24436\n\tsw $0,4($4)\n\tlwc1 $f0,0($15)\n\tsw $0,8($4)\n\tswc1 $f0,12($4)" ::: "memory");
++}
++
++void func_001efc28(u32 object, u32 owner, u32 unused2, u32 unused3) {
++    register u32 base asm("$4") = object;
++    u32 region = *(volatile u32*)(owner + 12);
++    u32 offset = *(volatile u32*)(region + 4);
++    base += offset;
++    register u32 fields asm("$15");
++    asm volatile("addiu $15,$4,160" : "=r"(fields) : "r"(base));
++    *(volatile u32*)(base + 160) = 0;
++    *(volatile u32*)(fields + 4) = 0;
++    *(volatile u32*)(fields + 8) = 0;
++}
++
++u32 func_0023d2e0(u32* output) {
++    register u32 base asm("$15") = 0x00360000;
++    register u32 value asm("$14") = *(volatile u32*)(base + (-5304));
++    register u32 reset asm("$2") = ~value;
++    reset = (u32)(reset < 1u);
++    if (reset) value = 0;
++    *(volatile u32*)output = value;
++    asm volatile("xori $2,$2,1" : "+r"(reset));
++    return reset;
++}
++
++u32 func_0023d300(u32* output) {
++    register u32 base asm("$15") = 0x00360000;
++    register u32 value asm("$14") = *(volatile u32*)(base + (-5300));
++    register u32 reset asm("$2") = ~value;
++    reset = (u32)(reset < 1u);
++    if (reset) value = 0;
++    *(volatile u32*)output = value;
++    asm volatile("xori $2,$2,1" : "+r"(reset));
++    return reset;
++}
++
++void func_001d2110(u32 object, u32 input, u32 unused2, u32 unused3) {
++    (void)object;
++    (void)input;
++    (void)unused2;
++    (void)unused3;
++    asm volatile("lw $13,24($4)\n\tslt $14,$0,$5\n\tslt $15,$5,$13\n\tmovz $5,$0,$14\n\txori $15,$15,0\n\tmovz $5,$13,$15\n\tsw $5,44($4)" ::: "memory");
++}
++
++u32 func_002bd230(u32 first, u32 second) {
++    register u32 base asm("$15") = 0x00360000;
++    register u32 previous asm("$2") = *(volatile u32*)(base + 6104);
++    *(volatile u32*)(base + 6104) = first;
++    asm volatile("" ::: "memory");
++    previous ^= first;
++    previous = (u32)(previous < 1u);
++    asm volatile("" : "+r"(base));
++    base = 0x00360000;
++    *(volatile u32*)(base + 6108) = second;
++    return previous;
++}
++
++void func_001da3d8(u32 object, u32 source) {
++    register u32 object_reg asm("$4") = object;
++    register u32 source_reg asm("$5") = source;
++    asm volatile("lw $15,12($4)\n\tlwl $11,3($5)\n\tlwr $11,0($5)\n\tswl $11,3($15)\n\tswr $11,0($15)\n\taddiu $15,$15,4\n\tsw $15,12($4)" : : "r"(object_reg), "r"(source_reg) : "memory");
++}
+diff --git a/src/harata/libdk/timer.cpp b/src/harata/libdk/timer.cpp
+index 6f73320..ef3468b 100644
+--- a/src/harata/libdk/timer.cpp
++++ b/src/harata/libdk/timer.cpp
+@@ -1,6 +1,11 @@
+ #include "timer.hpp"
+ 
+ extern u32 D_00349e00 asm("D_00349e00");
++extern u32 D_00349de8 asm("D_00349de8");
++extern volatile u32 D_00349dec asm("D_00349dec");
++extern u32 D_00349df0 asm("D_00349df0");
++extern volatile u32 D_00349dfc asm("D_00349dfc");
++extern volatile u32 D_00349df8 asm("D_00349df8");
+ 
+ namespace dk {
+ 
+@@ -12,4 +17,39 @@ u32 Timer::isDown() {
+     return (v < 1u);
+ }
+ 
++void Timer::start() {
++    D_00349df0 = D_00349de8;
++    D_00349dfc = 1u;
++}
++
++void Timer::pauseOn(u32 mask) {
++    D_00349dec |= mask;
++    asm volatile("nop");
++}
++
++void Timer::pauseOff(u32 mask) {
++    D_00349dec &= ~mask;
++    asm volatile("nop");
++}
++
+ }  // namespace dk
++
++u32 func_0014ca20() {
++    u32 count = D_00349df8;
++    D_00349dfc = 0u;
++    return count;
++}
++
++f32 func_0014ce60(u32 a0, u32 a1, u32 a2, u32 a3) {
++    (void)a0;
++    (void)a1;
++    (void)a2;
++    (void)a3;
++    register u32 address asm("$15");
++    asm volatile("lui $15,0x37\n\taddiu $15,$15,-20244" : "=r"(address));
++    f32 speed = *(volatile f32*)address;
++    asm volatile("lui $15,0x35" : "=r"(address));
++    *(volatile f32*)(address - 25076u) = speed;
++    return speed;
++}
++
+diff --git a/src/harata/libdk/timer.hpp b/src/harata/libdk/timer.hpp
+index f8b13a6..97bc8d2 100644
+--- a/src/harata/libdk/timer.hpp
++++ b/src/harata/libdk/timer.hpp
+@@ -7,6 +7,9 @@ namespace dk {
+     class Timer {
+     public:
+         static u32 isDown();
++        static void start();
++        static void pauseOn(u32 mask);
++        static void pauseOff(u32 mask);
+     };
+ 
+ }  // namespace dk
